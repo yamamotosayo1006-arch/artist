@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artist Official Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --accent: #e8ff00;
+    --accent2: #ff3c3c;
+    --text: #f0f0f0;
+    --muted: #888;
+    --border: #2a2a2a;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 90vh;
+    min-height: 520px;
+    display: flex;
+    align-items: flex-end;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 40%, #0a0a0a 100%);
+  }
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(232,255,0,0.03) 60px, rgba(232,255,0,0.03) 61px),
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(232,255,0,0.03) 60px, rgba(232,255,0,0.03) 61px);
+  }
+  .hero-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,255,0,0.06) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,60,60,0.08) 0%, transparent 70%);
+    bottom: 50px;
+    left: 20%;
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 12px;
+    margin-bottom: 1.2rem;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title span { color: var(--accent); }
+  .hero-sub {
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: 400px;
+    letter-spacing: 0.05em;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2rem;
+    padding: 12px 28px;
+    background: var(--accent);
+    color: #0a0a0a;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .hero-cta:hover { background: #fff; transform: translateX(4px); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    margin-bottom: 2.5rem;
+    color: var(--text);
+  }
+
+  /* PROFILE */
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    max-width: 900px;
+  }
+  .profile-img-box {
+    aspect-ratio: 3/4;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .profile-img-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .profile-img-placeholder i { font-size: 48px; color: var(--border); }
+  .profile-img-placeholder span { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; }
+  .profile-accent-bar {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--accent);
+  }
+  .profile-text p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }
+  .profile-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; margin-top: 4px; }
+
+  /* WORKS */
+  .works-section { background: var(--bg2); }
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 900px;
+  }
+  .work-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .work-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .work-thumb {
+    aspect-ratio: 1;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .work-thumb-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .work-thumb-inner i { font-size: 36px; color: var(--muted); }
+  .work-thumb-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--border);
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    line-height: 1;
+  }
+  .work-info { padding: 12px 14px 14px; }
+  .work-title { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .work-meta { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; }
+  .work-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--accent);
+    color: #0a0a0a;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 3px 8px;
+    text-transform: uppercase;
+  }
+
+  /* LIVE */
+  .live-list { max-width: 800px; }
+  .live-item {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.2s;
+  }
+  .live-item:hover { padding-left: 12px; }
+  .live-item:first-child { border-top: 1px solid var(--border); }
+  .live-date {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+  .live-date span { display: block; font-family: 'Noto Sans JP', sans-serif; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.1em; margin-top: 2px; }
+  .live-venue { font-size: 0.95rem; color: var(--text); }
+  .live-venue span { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+  .live-ticket {
+    display: inline-block;
+    padding: 7px 18px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+    background: transparent;
+  }
+  .live-ticket:hover { background: var(--accent); color: #0a0a0a; }
+  .live-ticket.sold { border-color: var(--muted); color: var(--muted); pointer-events: none; }
+
+  /* CONTACT / SNS */
+  .contact-section { background: var(--bg2); }
+  .contact-inner { max-width: 900px; }
+  .sns-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .sns-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+  .sns-card:hover { border-color: var(--accent); background: rgba(232,255,0,0.04); }
+  .sns-card i { font-size: 28px; color: var(--muted); display: block; margin-bottom: 8px; }
+  .sns-card:hover i { color: var(--accent); }
+  .sns-name { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .contact-email {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    max-width: 480px;
+  }
+  .contact-email i { font-size: 24px; color: var(--accent); }
+  .contact-email a { color: var(--text); text-decoration: none; font-size: 0.95rem; }
+  .contact-email a:hover { color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; color: var(--accent); letter-spacing: 0.1em; }
+  .footer-copy { font-size: 0.72rem; color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .profile-grid { grid-template-columns: 1fr; }
+    .works-grid { grid-template-columns: repeat(2, 1fr); }
+    .sns-grid { grid-template-columns: repeat(2, 1fr); }
+    .live-item { grid-template-columns: 90px 1fr; }
+    .live-ticket { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">ARTIST</div>
+  <ul class="nav-links">
+    <li><a href="#profile">Profile</a></li>
+    <li><a href="#works">Works</a></li>
+    <li><a href="#live">Live</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Official Website</div>
+    <h1 class="hero-title">YOUR<br><span>NAME</span></h1>
+    <p class="hero-sub">日本語でアーティスト名・キャッチコピーをここに入れてください。</p>
+    <button class="hero-cta" onclick="document.getElementById('works').scrollIntoView({behavior:'smooth'})">
+      <i class="ti ti-player-play" aria-hidden="true"></i> Latest Works
+    </button>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile">
+  <div class="section-label">— About</div>
+  <h2 class="section-title">Profile</h2>
+  <div class="profile-grid">
+    <div class="profile-img-box">
+      <div class="profile-accent-bar"></div>
+      <div class="profile-img-placeholder">
+        <i class="ti ti-user" aria-hidden="true"></i>
+        <span>Artist Photo</span>
+      </div>
+    </div>
+    <div class="profile-text">
+      <p>アーティストの紹介文をここに記入します。音楽スタイル、バックグラウンド、どんな想いで音楽を作っているかなどを書くと良いでしょう。</p>
+      <p>メンバーやソロとしての活動歴、影響を受けたアーティスト、大切にしているコンセプトなどもここに入ります。</p>
+      <p>受賞歴やメディア掲載実績がある場合はここに記載するとより説得力が増します。</p>
+      <div class="profile-stats">
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Albums</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Live Shows</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2019</div>
+          <div class="stat-label">Formed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works" class="works-section">
+  <div class="section-label">— Discography</div>
+  <h2 class="section-title">Works</h2>
+  <div class="works-grid">
+    <div class="work-card">
+      <div class="work-thumb">
+        <div class="work-thumb-inner"><i class="ti ti-music" aria-hidden="true"></i></div>
+        <div class="work-thumb-num">01</div>
+      </div>
+      <div class="work-info">
+        <div class="work-title">Album Title</div>
+        <div class="work-meta">2024 · Full Album</div>
+      </div>
+      <div class="work-badge">New</div>
+    </div>
+    <div class="work-card">
+      <div class="work-thumb">
+        <div class="work-thumb-inner"><i class="ti ti-music" aria-hidden="true"></i></div>
+        <div class="work-thumb-num">02</div>
+      </div>
+      <div class="work-info">
+        <div class="work-title">EP Title</div>
+        <div class="work-meta">2022 · EP</div>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-thumb">
+        <div class="work-thumb-inner"><i class="ti ti-music" aria-hidden="true"></i></div>
+        <div class="work-thumb-num">03</div>
+      </div>
+      <div class="work-info">
+        <div class="work-title">Single Title</div>
+        <div class="work-meta">2021 · Single</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE -->
+<section id="live">
+  <div class="section-label">— Schedule</div>
+  <h2 class="section-title">Live</h2>
+  <div class="live-list">
+    <div class="live-item">
+      <div class="live-date">Jun 14<span>2025 · Sat</span></div>
+      <div class="live-venue">VENUE NAME<span>東京都渋谷区 · Open 18:00 / Start 19:00</span></div>
+      <a class="live-ticket" href="#">Ticket</a>
+    </div>
+    <div class="live-item">
+      <div class="live-date">Jul 05<span>2025 · Sat</span></div>
+      <div class="live-venue">VENUE NAME<span>大阪府北区 · Open 17:30 / Start 18:30</span></div>
+      <a class="live-ticket" href="#">Ticket</a>
+    </div>
+    <div class="live-item">
+      <div class="live-date">Aug 20<span>2025 · Wed</span></div>
+      <div class="live-venue">VENUE NAME<span>愛知県名古屋市 · Open 18:00 / Start 19:00</span></div>
+      <a class="live-ticket sold">Sold Out</a>
+    </div>
+    <div class="live-item">
+      <div class="live-date">Sep 13<span>2025 · Sat</span></div>
+      <div class="live-venue">VENUE NAME<span>福岡県中央区 · Open 17:00 / Start 18:00</span></div>
+      <a class="live-ticket" href="#">Ticket</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / SNS -->
+<section id="contact" class="contact-section">
+  <div class="section-label">— Connect</div>
+  <h2 class="section-title">Contact</h2>
+  <div class="contact-inner">
+    <div class="sns-grid">
+      <a class="sns-card" href="#">
+        <i class="ti ti-brand-instagram" aria-hidden="true"></i>
+        <div class="sns-name">Instagram</div>
+      </a>
+      <a class="sns-card" href="#">
+        <i class="ti ti-brand-x" aria-hidden="true"></i>
+        <div class="sns-name">X / Twitter</div>
+      </a>
+      <a class="sns-card" href="#">
+        <i class="ti ti-brand-youtube" aria-hidden="true"></i>
+        <div class="sns-name">YouTube</div>
+      </a>
+      <a class="sns-card" href="#">
+        <i class="ti ti-brand-spotify" aria-hidden="true"></i>
+        <div class="sns-name">Spotify</div>
+      </a>
+    </div>
+    <div class="contact-email">
+      <i class="ti ti-mail" aria-hidden="true"></i>
+      <div>
+        <div style="font-size:0.7rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:4px;text-transform:uppercase;">Business Inquiry</div>
+        <a href="mailto:contact@yourname.com">contact@yourname.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">ARTIST</div>
+  <div class="footer-copy">© 2025 Artist Name. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
